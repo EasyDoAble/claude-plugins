@@ -1,0 +1,35 @@
+{
+  "name": "easydoable",
+  "displayName": "EasyDoAble",
+  "version": "1.0.0",
+  "description": "Ask your EasyDoAble franchise network anything from Claude: weekly recaps, single-store checks, and free-form questions over sales, comps, guest complaints, drive-thru speed, food safety and hiring. Read-only; your org and stores only.",
+  "author": {
+    "name": "EasyDoAble",
+    "url": "https://easydoable.com"
+  },
+  "homepage": "https://easydoable.com",
+  "repository": "https://github.com/EasyDoAble/claude-plugins",
+  "license": "LicenseRef-EasyDoAble",
+  "keywords": [
+    "franchise",
+    "restaurant",
+    "operations",
+    "sales",
+    "dsr",
+    "qsr",
+    "easydoable"
+  ],
+  "icon": "./logo.png",
+  "documentationUrl": "https://easydoable.com/apps",
+  "privacyPolicyUrl": "https://easydoable.com/privacy-policy",
+  "termsOfServiceUrl": "https://easydoable.com/terms",
+  "userConfig": {
+    "easydoable_token": {
+      "type": "string",
+      "title": "EasyDoAble access token",
+      "description": "Personal access token (starts with eda_pat_). Create one in EasyDoAble: Settings → Organization → AI Connections. Needs the MCP Access add-on and a franchisee-level login.",
+      "sensitive": true,
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "easydoable-plugins",
+  "owner": {
+    "name": "EasyDoAble",
+    "url": "https://easydoable.com"
+  },
+  "metadata": {
+    "description": "Official EasyDoAble plugins for Claude."
+  },
+  "plugins": [
+    {
+      "name": "easydoable",
+      "source": "./plugins/easydoable",
+      "description": "Weekly recaps, store checks and free-form questions over your EasyDoAble franchise data. Read-only."
+    }
+  ]
+}

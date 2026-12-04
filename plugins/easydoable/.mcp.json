@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "easydoable": {
+      "type": "http",
+      "url": "https://easydoable.com/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${user_config.easydoable_token}"
+      }
+    }
+  }
+}
