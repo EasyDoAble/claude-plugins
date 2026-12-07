@@ -4,9 +4,9 @@ The official EasyDoAble plugin for Claude. Ask your franchise network questions 
 
 | Command | What it does |
 |---|---|
-| `/easydoable:weekly-recap [period]` | One-screen owner recap: net sales vs last year, top and bottom stores, guest complaints, drive-thru speed, food safety, hiring. Default: last week (Sun–Sat). |
-| `/easydoable:store <PC or name> [period]` | One store at a glance: sales and rank, open complaints, drive-thru, food safety, recent applicants. |
-| `/easydoable:ask <question>` | Anything else — "are we up vs last year this month?", "slowest drive-thru last 30 days?" |
+| `/easydoable:weekly-recap [period]` | One-screen owner recap: net sales vs last year, top and bottom stores with each store's change vs last year, guest complaints, drive-thru speed, food safety, hiring. Default: last week (Sun–Sat). |
+| `/easydoable:store <PC or name> [period]` | One store at a glance: sales vs last year and rank, 8-week trend, open complaints, drive-thru, food safety, today's Smart Book checklist, recent applicants. |
+| `/easydoable:ask <question>` | Anything else — "are we up vs last year this month?", "when are we busiest on Saturdays?", "what happened on the 14th?" |
 
 Claude can also use the skills on its own when you ask a question about your EasyDoAble data.
 
@@ -27,7 +27,7 @@ Claude asks for your access token during install and keeps it in your system's s
 
 ## Privacy and safety
 
-- **Read-only.** No tool can change anything in EasyDoAble.
+- **Read-only.** The plugin connects with a personal access token, and those can never change anything in EasyDoAble.
 - **Your org and your stores only.** Every call runs server-side under the token owner's organization and store access, re-checked on every request.
 - **No personal data.** SSNs, dates of birth, addresses, phone numbers, emails and pay are never returned.
 - Which tools you get follows your EasyDoAble plan: an app your network doesn't license (for example Smart Book) simply isn't offered.
@@ -38,7 +38,20 @@ Privacy policy: https://easydoable.com/privacy-policy · Terms: https://easydoab
 
 ## Tools exposed
 
-`listStores`, `getSales`, `getSalesByStore`, `compareSales`, `getFoodSafetyCompliance`, `getFoodSafetyFailures`, `getFoodSafetyByStore`, `getHiringPipeline`, `getRecentApplicants`, `getHiringSummary`, `getGuestComplaints`, `getRecentComplaints`, `getDriveThruSpeed`, `getDriveThruByStore`, `findPerson`, `getHeadcount`.
+All read-only. Which ones you see follows your plan and role.
+
+- **Sales:** `listStores`, `getSales`, `getSalesByStore`, `compareSales`, `getSalesTrend`, `getHourlySales`
+- **Across apps:** `getStoreScorecard`, `getDailyMetrics`
+- **Drive-thru:** `getDriveThruSpeed`, `getDriveThruByStore`, `getDriveThruTrend`, `getDaypartAnalysis`
+- **Food safety (Smart Book):** `getFoodSafetyCompliance`, `getFoodSafetyFailures`, `getFoodSafetyByStore`, `getRedBookDay`, `getRedBookAiChanges`
+- **Guests:** `getGuestComplaints`, `getRecentComplaints`
+- **Hiring:** `getHiringPipeline`, `getRecentApplicants`, `getHiringSummary`
+- **People:** `findPerson`, `getHeadcount`
+
+## Changes
+
+- **1.0.1** — Store scorecards with per-store change vs last year, sales and drive-thru trends, busiest hours, dayparts, day-by-day across apps, and today's Smart Book checklist. `/easydoable:store` now shows the store's change vs last year, an 8-week trend and today's checklist.
+- **1.0.0** — First release: weekly recap, store check, ask.
 
 ## Support
 

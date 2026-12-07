@@ -1,6 +1,6 @@
 ---
 name: store
-description: One EasyDoAble store at a glance — its sales and rank in the network, open guest complaints, drive-thru speed, food-safety pass rate and recent applicants. Use when the user asks about a single store by PC number or name ("how is Glendora doing", "store 301234", "check on Main St").
+description: One EasyDoAble store at a glance — its sales vs last year and rank in the network, recent sales trend, open guest complaints, drive-thru speed, food-safety pass rate, today's Smart Book checklist and recent applicants. Use when the user asks about a single store by PC number or name ("how is Glendora doing", "store 301234", "check on Main St").
 argument-hint: "<PC number or store name> [period]"
 allowed-tools: mcp__plugin_easydoable_easydoable__*
 ---
@@ -20,34 +20,36 @@ Arguments: `$ARGUMENTS`
 
 ## Calls
 
-The tools return network-wide or per-store lists; pick out the chosen store's row yourself. A tool missing from your tool list means that app is not on the user's plan: skip it and say so once at the end.
+A tool missing from your tool list means that app is not on the user's plan: skip it and say so once at the end.
 
 | What | Tool | How to use it |
 |---|---|---|
-| Sales + rank | `getSalesByStore` (`limit: 100`) | This store's net sales, guests, avg check, labor %, and its rank out of N stores. |
-| Network context | `getSales` | Network average per store = total ÷ store count, to say whether this store is above or below. |
+| Scorecard | `getStoreScorecard` (period, `vs: "last_year"`) | One row per store, highest net sales first. Take this store's row: net sales, guests, avg check, labor %, change vs last year (`vs`), drive-thru, food safety, complaint count. Rank = its position in the list, out of the number of rows. Network average per store = total net sales of all rows ÷ number of rows. |
+| Trend | `getSalesTrend` (`store: <PC>`, `group_by: "week"`, `period: "custom"`, the 8 weeks ending on the scorecard's `end` date) | Weekly net sales, to say whether the store is rising, flat or falling. |
 | Complaints | `getRecentComplaints` (`status: "open"`, `limit: 50`) | Keep only this store's rows. |
-| Drive-thru | `getDriveThruByStore` (`limit: 100`) | This store's time, % under 2:30, cars, and rank. |
-| Food safety | `getFoodSafetyByStore` | This store's pass rate and failures. Then `getFoodSafetyFailures` and keep this store's rows (max 5). |
+| Food safety detail | `getFoodSafetyFailures` | Keep this store's rows (max 5). |
+| Today's checklist | `getRedBookDay` (`store: <PC>`, `date: "today"`) | Completion %, missing and failed counts. Only the summary, not the task list. |
 | Hiring | `getRecentApplicants` (`days: 30`, `limit: 50`) | Keep this store's applicants. |
 
 Limits of the tools — say them in one short "About this data" line at the end when they matter, never present around them:
-- Year-over-year comps exist only for the whole network (`compareSales`), not for one store. Do not present a network comp as this store's.
 - `getRecentComplaints` has no date filter: it shows complaints open **now**, whatever period was asked for.
 - `getRecentApplicants` counts back from **today** (`days`), not from the chosen period.
-- `getFoodSafetyFailures` returns at most 25 rows for the whole network, so this store's detail list can be shorter than its failure count. Use the count from `getFoodSafetyByStore`.
-- Stores without drive-thru data are left out of `getDriveThruByStore`; give the rank out of the stores that have data.
+- `getRedBookDay` is about **today**, not the chosen period.
+- `getFoodSafetyFailures` returns at most 25 rows for the whole network, so this store's detail list can be shorter than its failure count. Use the count from the scorecard.
+- A null `vs` value or `change_seconds` means there are no records for last year's window: give the number without a change.
 
 ## Output
 
 ```
 ## <PC> <Store name> — <start> to <end>
 
-Net sales $X · rank N of M · guests N · avg check $X.XX · labor N%
+Net sales $X (±N% vs last year) · rank N of M · guests N · avg check $X.XX · labor N%
 (vs network average per store: $X — above/below by N%)
+Last 8 weeks: $X → $X → … (rising / flat / falling)
 
-Drive-thru m:ss (rank N of M, N% under 2:30)
+Drive-thru m:ss · N% under 2:30 · N cars
 Food safety N% pass · N failures — latest: <date> <equipment> <reading>
+Smart Book today: N% done · N missing · N failed
 Open complaints: N — <date> <category>: <one-line summary> …
 Applicants (30 days): N — <name>, <position>, <status> …
 

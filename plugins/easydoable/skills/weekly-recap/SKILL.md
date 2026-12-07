@@ -25,13 +25,15 @@ Make these calls (in parallel where you can). A tool that is missing from your t
 
 | Section | Tools |
 |---|---|
-| Sales | `compareSales` (vs `last_year`), `getSalesByStore` |
+| Sales | `compareSales` (vs `last_year`), `getStoreScorecard` (vs `last_year`) |
 | Guests | `getGuestComplaints`, `getRecentComplaints` with `status: "open"`, `limit: 5` |
 | Drive-thru | `getDriveThruSpeed`, `getDriveThruByStore` |
 | Food safety | `getFoodSafetyCompliance`, `getFoodSafetyByStore` |
 | Hiring | `getHiringPipeline` |
 
 If `compareSales` returns `comparison_available: false`, say "no records for the same week last year" instead of a % change.
+
+`getStoreScorecard` returns one row per store, highest net sales first, with each store's own change vs last year (`vs.net_sales_pct`). Use it for the Stores section. A store whose `vs` value is null has no records for last year's window: show its sales without a %.
 
 ## Output
 
@@ -43,8 +45,9 @@ Write for an owner reading on a phone. Plain words, no jargon, no tables wider t
 **Net sales $X (±Y% vs last year)** · guests N (±%) · avg check $X.XX (±%)
 
 ### Stores
-Top 3: <name> $X (labor N%) · …
-Bottom 3: <name> $X (labor N%) · …
+Top 3: <name> $X (±N% vs LY, labor N%) · …
+Bottom 3: <name> $X (±N% vs LY, labor N%) · …
+Biggest drop vs last year: <name> −N% · Biggest gain: <name> +N%
 
 ### Guests
 N complaints (N open, N high-priority). Open ones: <store> — <one-line issue> …

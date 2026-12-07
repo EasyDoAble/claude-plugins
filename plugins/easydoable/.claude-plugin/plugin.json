@@ -1,8 +1,8 @@
 {
   "name": "easydoable",
   "displayName": "EasyDoAble",
-  "version": "1.0.0",
-  "description": "Ask your EasyDoAble franchise network anything from Claude: weekly recaps, single-store checks, and free-form questions over sales, comps, guest complaints, drive-thru speed, food safety and hiring. Read-only; your org and stores only.",
+  "version": "1.0.1",
+  "description": "Ask your EasyDoAble franchise network anything from Claude: weekly recaps, single-store checks, and free-form questions over sales, comps, trends, busiest hours, guest complaints, drive-thru speed, food safety and hiring. Read-only; your org and stores only.",
   "author": {
     "name": "EasyDoAble",
     "url": "https://easydoable.com"
